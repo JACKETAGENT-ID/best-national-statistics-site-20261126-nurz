@@ -6,8 +6,8 @@
 import { NATIONAL, SERIES, PROVINCES, ISLANDS, PROVINCE_COLUMNS } from './data.js';
 import { barChart, lineChart } from './charts.js';
 
-function sourceLine(source, year) {
-  return `<p class="source">Sumber: ${source} · ${year}</p>`;
+function sourceLine(source) {
+  return `<p class="source">Sumber: ${source}</p>`;
 }
 
 function indicatorCards() {
@@ -183,8 +183,8 @@ export function compareView(aName, bName) {
     const max = Math.max(a[c.key], b[c.key]);
     return `<tr>
       <td>${c.label}</td>
-      <td><span class="mini-bar" style="width:${((a[c.key] / max) * 100).toFixed(0)}%"></span>${c.format(a[c.key])}</td>
-      <td><span class="mini-bar alt" style="width:${((b[c.key] / max) * 100).toFixed(0)}%"></span>${c.format(b[c.key])}</td>
+      <td><span class="mini-bar" style="width:${((a[c.key] / max) * 70).toFixed(0)}%"></span>${c.format(a[c.key])}</td>
+      <td><span class="mini-bar alt" style="width:${((b[c.key] / max) * 70).toFixed(0)}%"></span>${c.format(b[c.key])}</td>
     </tr>`;
   }).join('');
   const share = (p) => ((p.pop / 281.6) * 100).toFixed(1).replace('.', ',');
